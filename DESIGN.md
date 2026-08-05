@@ -436,7 +436,7 @@ needed — and does the following:
    release is created, so a generation failure never leaves a dangling tag or
    an empty release). Then, for each bumped vocabulary, a tag
    (`{vocab_id}-v{version}`) and a GitHub Release are created, with the
-   generated FHIR/OMOP/monolith output attached as release assets.
+   generated FHIR/OMOP/monolith/harmony output attached as release assets.
 4. `docs/` is deployed to GitHub Pages via the Pages deployment API
    (`actions/upload-pages-artifact` + `actions/deploy-pages`) — never
    committed to git.

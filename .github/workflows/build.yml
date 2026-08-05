@@ -78,6 +78,7 @@ jobs:
             gh release upload "$tag" \
               "output/fhir/${vocab}.json" \
               "output/${vocab}_monolith.yml" \
+              "output/${vocab}_harmony.csv" \
               output/omop/"$vocab"/*.csv \
               --clobber
           done < bumps.txt
