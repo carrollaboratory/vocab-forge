@@ -1,5 +1,5 @@
 # Add vocab IDs here as vocabularies are added
-vocabs := "myvo"
+vocabs := "cam"
 
 default: build
 
