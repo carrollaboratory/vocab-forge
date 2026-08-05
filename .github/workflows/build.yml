@@ -86,7 +86,7 @@ jobs:
               "output/fhir/${vocab}.json" \
               "output/${vocab}_monolith.yml" \
               "output/${vocab}_harmony.csv" \
-              "output/${vocab}-${new}.zip" \
+              "output/OMOP-${vocab}-${new}.zip" \
               --clobber
           done < bumps.txt
 
