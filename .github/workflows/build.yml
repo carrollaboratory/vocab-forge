@@ -68,6 +68,13 @@ jobs:
               --notes "Auto-published: $vocab vocabulary_metadata.yml version changed ($old -> $new)."
           done < bumps.txt
 
+      - name: Zip OMOP output per bumped vocabulary
+        if: steps.bumps.outputs.found == 'true'
+        run: |
+          while read -r vocab old new; do
+            zip -j "output/OMOP-${vocab}-${new}.zip" output/omop/"$vocab"/*.csv
+          done < bumps.txt
+
       - name: Attach generated artifacts to the release(s)
         if: steps.bumps.outputs.found == 'true'
         env:
@@ -79,7 +86,7 @@ jobs:
               "output/fhir/${vocab}.json" \
               "output/${vocab}_monolith.yml" \
               "output/${vocab}_harmony.csv" \
-              output/omop/"$vocab"/*.csv \
+              "output/${vocab}-${new}.zip" \
               --clobber
           done < bumps.txt
 

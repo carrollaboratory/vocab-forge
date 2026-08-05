@@ -435,8 +435,11 @@ needed — and does the following:
 3. If a version changed: `just generate-all` runs first (before any tag or
    release is created, so a generation failure never leaves a dangling tag or
    an empty release). Then, for each bumped vocabulary, a tag
-   (`{vocab_id}-v{version}`) and a GitHub Release are created, with the
-   generated FHIR/OMOP/monolith/harmony output attached as release assets.
+   (`{vocab_id}-v{version}`) and a GitHub Release are created. The FHIR JSON,
+   monolith YAML, and harmony CSV are attached individually; the five OMOP
+   CSVs are zipped flat (no directory nesting) into `OMOP-{vocabulary_id}-{version}.zip`
+   before being attached, matching how OHDSI's own Athena vocabulary bundles
+   are distributed.
 4. `docs/` is deployed to GitHub Pages via the Pages deployment API
    (`actions/upload-pages-artifact` + `actions/deploy-pages`) — never
    committed to git.
