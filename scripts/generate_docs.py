@@ -155,7 +155,13 @@ def render_vocab_readme(vocab: Vocabulary, enumerations: list[Enumeration]) -> s
         "",
     ]
     for enum in enumerations:
-        lines.append(f"- [{enum.display}]({enum.linkml_enum_name}.md) ({len(enum.concepts)} concepts)")
+        # Docsify's relative-link resolution from a folder's README.md doesn't
+        # reliably prepend the folder itself, so link paths must be prefixed
+        # with vocabulary_id explicitly rather than left bare (would land on
+        # /#/{enum} instead of /#/{vocabulary_id}/{enum}).
+        lines.append(
+            f"- [{enum.display}]({vocab.vocabulary_id}/{enum.linkml_enum_name}.md) ({len(enum.concepts)} concepts)"
+        )
     lines.append("")
     return "\n".join(lines)
 

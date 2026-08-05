@@ -47,7 +47,8 @@ pyproject.toml                 # dependencies; managed by uv, no separate instal
 uv.lock
 .github/
   workflows/
-    build.yml
+    build.yml                  # push to main: validate, then publish on a version bump
+    pr-validate.yml             # pull requests targeting main: validate only
 ```
 
 ---
@@ -420,7 +421,11 @@ Adding a second vocabulary: append its ID to the `vocabs` variable.
 
 ## GitHub Actions
 
-Single workflow, on push to `main`:
+Two workflows: `pr-validate.yml` runs `just validate-all` on every pull
+request targeting `main`, so validation errors surface during review instead
+of after merge. `build.yml` runs on push to `main` — which a merged PR
+produces the same as a direct push, so no separate "on merge" trigger is
+needed — and does the following:
 
 1. `just validate-all` — always runs, a fast fail-fast gate on every commit.
 2. `scripts/detect_version_bump.py` compares each vocabulary's
