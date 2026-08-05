@@ -1,0 +1,9 @@
+[project]
+name = "vocab-forge"
+version = "0.1.0"
+description = "Git-native controlled vocabulary build system"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2,<3",
+    "pyyaml>=6,<7",
+]

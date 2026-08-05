@@ -1,0 +1,94 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - uses: extractions/setup-just@v2
+
+      - name: Validate all vocabularies
+        run: just validate-all
+
+      - name: Detect version bumps
+        id: bumps
+        run: |
+          uv run python scripts/detect_version_bump.py "${{ github.event.before }}" | tee bumps.txt
+          if [ -s bumps.txt ]; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Everything below only runs when at least one vocabulary's `version`
+      # field changed in this push -- that's what triggers a publish.
+      # Generation happens before any tag/release is created, so a generation
+      # failure aborts the job without leaving a dangling tag or empty release.
+
+      - name: Generate artifacts
+        if: steps.bumps.outputs.found == 'true'
+        run: just generate-all
+
+      - name: Tag and create a release per bumped vocabulary
+        if: steps.bumps.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          while read -r vocab old new; do
+            tag="${vocab}-v${new}"
+            git tag "$tag"
+            git push origin "$tag"
+            gh release create "$tag" \
+              --title "$vocab $new" \
+              --notes "Auto-published: $vocab vocabulary_metadata.yml version changed ($old -> $new)."
+          done < bumps.txt
+
+      - name: Attach generated artifacts to the release(s)
+        if: steps.bumps.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          while read -r vocab old new; do
+            tag="${vocab}-v${new}"
+            gh release upload "$tag" \
+              "output/fhir/${vocab}.json" \
+              "output/${vocab}_monolith.yml" \
+              output/omop/"$vocab"/*.csv \
+              --clobber
+          done < bumps.txt
+
+      - name: Upload docs artifact
+        if: steps.bumps.outputs.found == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        if: steps.bumps.outputs.found == 'true'
+        id: deployment
+        uses: actions/deploy-pages@v4
