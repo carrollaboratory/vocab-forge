@@ -1,0 +1,5 @@
+linkml_enum_name: EnumSampleCollectionMethod
+display: EnumSampleCollectionMethod
+description: The approach used to collect the biospecimen. [LOINC](https://loinc.org)
+  is recommended.
+concepts: []

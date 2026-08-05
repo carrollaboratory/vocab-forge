@@ -1,0 +1,59 @@
+linkml_enum_name: EnumSubjectType
+display: EnumSubjectType
+description: Types of Subject entities
+concepts:
+- id: CAM:0000038
+  linkml_name: participant
+  display: participant
+  description: Study participant with consent, assent, or waiver of consent.
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est
+- id: CAM:0000039
+  linkml_name: non_participant
+  display: non_participant
+  description: An individual associated with a study who was not explictly consented,
+    eg, the subject of a reported family history.
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est
+- id: CAM:0000040
+  linkml_name: cell_line
+  display: cell_line
+  description: Cell Line
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est
+- id: CAM:0000041
+  linkml_name: animal_model
+  display: animal_model
+  description: Animal model
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est
+- id: CAM:0000042
+  linkml_name: group
+  display: group
+  description: A group of individuals or entities.
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est
+- id: CAM:0000043
+  linkml_name: other
+  display: other
+  description: A different entity type- ideally this will be resolved!
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est

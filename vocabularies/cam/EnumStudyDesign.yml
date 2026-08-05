@@ -1,0 +1,85 @@
+linkml_enum_name: EnumStudyDesign
+display: Study Design
+description: Approaches for collecting data, investigating interventions, and/or analyzing
+  data.
+concepts:
+- id: CAM:0000008
+  linkml_name: case_control
+  display: Case-Control
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est
+- id: CAM:0000009
+  linkml_name: case_set
+  display: Case Set
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est
+- id: CAM:0000010
+  linkml_name: control_set
+  display: Control Set
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est
+- id: CAM:0000011
+  linkml_name: clinical_trial
+  display: Clinical Trial
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est
+- id: CAM:0000012
+  linkml_name: cross_sectional
+  display: Cross-Sectional
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est
+- id: CAM:0000013
+  linkml_name: family_twins_trios
+  display: Family/Twins/Trios
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est
+- id: CAM:0000014
+  linkml_name: interventional
+  display: Interventional
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est
+- id: CAM:0000015
+  linkml_name: longitudinal
+  display: Longitudinal
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est
+- id: CAM:0000016
+  linkml_name: trial_readiness_study
+  display: Trial Readiness Study
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est
+- id: CAM:0000017
+  linkml_name: tumor_vs_matched_normal
+  display: Tumor vs Matched Normal
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est

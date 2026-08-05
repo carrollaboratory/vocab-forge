@@ -1,0 +1,4 @@
+linkml_enum_name: EnumLaterality
+display: EnumLaterality
+description: Laterality information for the site
+concepts: []
