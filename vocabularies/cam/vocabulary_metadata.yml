@@ -7,4 +7,4 @@ description: This vocabulary defines local CURIE placeholders for Common Access 
 base_uri: https://github.com/carrollaboratory/vocab-forge  # e.g. https://example.org/vocab/cam/
 curie_prefix: CAM  # TODO: confirm -- must be unique across your vocabularies
 fhir_system: https://include-dcc.fhir/cam  # e.g. https://example.org/fhir/CodeSystem/cam
-version: "0.1.3"
+version: "0.1.4"

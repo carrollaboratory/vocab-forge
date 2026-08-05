@@ -43,5 +43,5 @@ gendoc:
     for vocab in {{vocabs}}; do uv run python scripts/generate_docs.py vocabularies/$vocab docs; done
 
 # Serve docs/ locally so you can preview it in a browser (Docsify needs http://, not file://).
-testdoc:
-    uv run python -m http.server 8000 --directory docs
+testdoc: gendoc
+    uv run python -m http.server 8080 --directory docs

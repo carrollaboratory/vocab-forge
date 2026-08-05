@@ -1,0 +1,49 @@
+linkml_enum_name: EnumFamilyType
+display: EnumFamilyType
+description: Enumerations describing research family type
+concepts:
+- id: CAM:0000044
+  linkml_name: control_only
+  display: Control-only
+  description: Control Only
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est
+- id: CAM:0000045
+  linkml_name: duo
+  display: Duo
+  description: Duo
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est
+- id: CAM:0000046
+  linkml_name: proband_only
+  display: Proband-only
+  description: Proband Only
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est
+- id: CAM:0000047
+  linkml_name: trio
+  display: Trio
+  description: Trio (2 parents and affected child)
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est
+- id: CAM:0000048
+  linkml_name: trio_plus
+  display: Trio+
+  description: 2 Parents and 2 or more children
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-05
+  created_by: est
