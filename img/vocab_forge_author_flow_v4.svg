@@ -1,0 +1,107 @@
+<svg viewBox="0 0 650 830" xmlns="http://www.w3.org/2000/svg" role="img" font-family="system-ui, sans-serif" font-size="14" style="">
+  <title style="fill:rgb(0, 0, 0);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto">Publishing a Vocabulary Update</title>
+  <desc style="fill:rgb(0, 0, 0);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto">Flowchart for vocabulary authors: edit content, bump version, submit PR, GitHub validates, merge triggers automated release with artifacts.</desc>
+
+  <defs>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#6b7280"/>
+    </marker>
+    <marker id="arr-g" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arr-r" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto">
+      <path d="M0,0 L0,7 L9,3.5 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect width="640" height="820" fill="#ffffff" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  
+  <text x="320" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#111827" style="fill:rgb(17, 24, 39);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:18px;font-weight:700;text-anchor:middle;dominant-baseline:auto">Publishing a Vocabulary Update</text>
+
+  
+  <rect x="160" y="56" width="320" height="60" rx="10" fill="#374151" stroke="#1f2937" stroke-width="2" style="fill:rgb(55, 65, 81);stroke:rgb(31, 41, 55);color:rgb(11, 11, 11);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <text x="320" y="81" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:15px;font-weight:600;text-anchor:middle;dominant-baseline:auto">Edit your vocabulary</text>
+  <text x="320" y="101" text-anchor="middle" font-size="12" fill="#d1d5db" style="fill:rgb(209, 213, 219);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:12px;font-weight:400;text-anchor:middle;dominant-baseline:auto">concepts, mappings, metadata — whatever changed</text>
+
+  <line x1="320" y1="116" x2="320" y2="138" stroke="#6b7280" stroke-width="2" marker-end="url(#arr)" style="fill:rgb(0, 0, 0);stroke:rgb(107, 114, 128);color:rgb(11, 11, 11);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  
+  <rect x="100" y="140" width="440" height="88" rx="10" fill="#fefce8" stroke="#f59e0b" stroke-width="2.5" style="fill:rgb(254, 252, 232);stroke:rgb(245, 158, 11);color:rgb(11, 11, 11);stroke-width:2.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <circle cx="136" cy="184" r="18" fill="#f59e0b" style="fill:rgb(245, 158, 11);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <text x="136" y="190" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:18px;font-weight:900;text-anchor:middle;dominant-baseline:auto">!</text>
+  <text x="168" y="168" font-size="15" font-weight="700" fill="#78350f" style="fill:rgb(120, 53, 15);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:15px;font-weight:700;text-anchor:start;dominant-baseline:auto">Bump the version</text>
+  <text x="168" y="188" font-size="12" fill="#92400e" style="fill:rgb(146, 64, 14);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">In <tspan font-family="monospace" font-size="12" style="fill:rgb(146, 64, 14);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:monospace;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">vocabulary_metadata.yml</tspan>, increment the <tspan font-family="monospace" font-size="12" style="fill:rgb(146, 64, 14);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:monospace;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">version</tspan> field.</text>
+  <text x="168" y="208" font-size="12" fill="#92400e" style="fill:rgb(146, 64, 14);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:12px;font-weight:400;text-anchor:start;dominant-baseline:auto">Without this, no release will be created — even if content changed.</text>
+
+  <line x1="320" y1="228" x2="320" y2="250" stroke="#6b7280" stroke-width="2" marker-end="url(#arr)" style="fill:rgb(0, 0, 0);stroke:rgb(107, 114, 128);color:rgb(11, 11, 11);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  
+  <rect x="160" y="252" width="320" height="60" rx="10" fill="#374151" stroke="#1f2937" stroke-width="2" style="fill:rgb(55, 65, 81);stroke:rgb(31, 41, 55);color:rgb(11, 11, 11);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <text x="320" y="277" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:15px;font-weight:600;text-anchor:middle;dominant-baseline:auto">Submit a Pull Request on GitHub</text>
+  <text x="320" y="297" text-anchor="middle" font-size="12" fill="#d1d5db" style="fill:rgb(209, 213, 219);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:12px;font-weight:400;text-anchor:middle;dominant-baseline:auto">propose your changes for review</text>
+
+  <line x1="320" y1="312" x2="320" y2="334" stroke="#6b7280" stroke-width="2" marker-end="url(#arr)" style="fill:rgb(0, 0, 0);stroke:rgb(107, 114, 128);color:rgb(11, 11, 11);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  
+  <rect x="175" y="336" width="290" height="58" rx="10" fill="#374151" stroke="#1f2937" stroke-width="2" style="fill:rgb(55, 65, 81);stroke:rgb(31, 41, 55);color:rgb(11, 11, 11);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <text x="320" y="360" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:15px;font-weight:600;text-anchor:middle;dominant-baseline:auto">GitHub checks your changes</text>
+  <text x="320" y="380" text-anchor="middle" font-size="12" fill="#d1d5db" style="fill:rgb(209, 213, 219);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:12px;font-weight:400;text-anchor:middle;dominant-baseline:auto">automated validation runs automatically</text>
+
+  <line x1="320" y1="394" x2="320" y2="410" stroke="#6b7280" stroke-width="2" marker-end="url(#arr)" style="fill:rgb(0, 0, 0);stroke:rgb(107, 114, 128);color:rgb(11, 11, 11);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  
+  <polygon points="320,412 380,436 320,460 260,436" fill="#374151" stroke="#1f2937" stroke-width="2" style="fill:rgb(55, 65, 81);stroke:rgb(31, 41, 55);color:rgb(11, 11, 11);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <text x="320" y="440" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:auto">Valid?</text>
+
+  
+  <path d="M380,436 L500,436" stroke="#dc2626" stroke-width="2" fill="none" marker-end="url(#arr-r)" style="fill:none;stroke:rgb(220, 38, 38);color:rgb(11, 11, 11);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <text x="438" y="429" text-anchor="middle" font-size="11" fill="#dc2626" style="fill:rgb(220, 38, 38);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">issues found</text>
+  <rect x="500" y="416" width="118" height="42" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" style="fill:rgb(254, 242, 242);stroke:rgb(220, 38, 38);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <text x="559" y="434" text-anchor="middle" font-size="13" font-weight="600" fill="#991b1b" style="fill:rgb(153, 27, 27);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:13px;font-weight:600;text-anchor:middle;dominant-baseline:auto">Fix &amp; revise</text>
+  <text x="559" y="451" text-anchor="middle" font-size="11" fill="#dc2626" style="fill:rgb(220, 38, 38);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">update your PR</text>
+  <path d="M618,416 L618,282 L482,282" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3" fill="none" marker-end="url(#arr-r)" style="fill:none;stroke:rgb(220, 38, 38);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-dasharray:5px, 3px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  
+  <line x1="320" y1="460" x2="320" y2="480" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-g)" style="fill:rgb(0, 0, 0);stroke:rgb(22, 163, 74);color:rgb(11, 11, 11);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <text x="334" y="475" font-size="11" fill="#16a34a" style="fill:rgb(22, 163, 74);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:11px;font-weight:400;text-anchor:start;dominant-baseline:auto">looks good</text>
+
+  
+  <rect x="195" y="482" width="250" height="50" rx="10" fill="#374151" stroke="#1f2937" stroke-width="2" style="fill:rgb(55, 65, 81);stroke:rgb(31, 41, 55);color:rgb(11, 11, 11);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <text x="320" y="503" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:15px;font-weight:600;text-anchor:middle;dominant-baseline:auto">PR gets merged</text>
+  <text x="320" y="521" text-anchor="middle" font-size="12" fill="#d1d5db" style="fill:rgb(209, 213, 219);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:12px;font-weight:400;text-anchor:middle;dominant-baseline:auto">a reviewer approves &amp; merges</text>
+
+  <line x1="320" y1="532" x2="320" y2="552" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-g)" style="fill:rgb(0, 0, 0);stroke:rgb(22, 163, 74);color:rgb(11, 11, 11);stroke-width:2px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <text x="334" y="548" font-size="11" fill="#16a34a" style="fill:rgb(22, 163, 74);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:11px;font-weight:400;text-anchor:start;dominant-baseline:auto">version was bumped →</text>
+
+  
+  <rect x="100" y="556" width="440" height="234" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.5" style="fill:rgb(240, 253, 244);stroke:rgb(22, 163, 74);color:rgb(11, 11, 11);stroke-width:2.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <text x="320" y="580" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d" style="fill:rgb(20, 83, 45);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:15px;font-weight:700;text-anchor:middle;dominant-baseline:auto">Release created automatically</text>
+  <text x="320" y="600" text-anchor="middle" font-size="12" fill="#166534" style="fill:rgb(22, 101, 52);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:12px;font-weight:400;text-anchor:middle;dominant-baseline:auto">GitHub tags the vocabulary and publishes a release with these artifacts:</text>
+
+  
+  <rect x="118" y="612" width="186" height="40" rx="6" fill="#166534" stroke="#14532d" stroke-width="1.5" style="fill:rgb(22, 101, 52);stroke:rgb(20, 83, 45);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <text x="211" y="629" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:auto">FHIR CodeSystem</text>
+  <text x="211" y="645" text-anchor="middle" font-size="11" fill="#bbf7d0" style="fill:rgb(187, 247, 208);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">.json file</text>
+
+  <rect x="322" y="612" width="200" height="40" rx="6" fill="#166534" stroke="#14532d" stroke-width="1.5" style="fill:rgb(22, 101, 52);stroke:rgb(20, 83, 45);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <text x="422" y="629" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:auto">OMOP Schema</text>
+  <text x="422" y="645" text-anchor="middle" font-size="11" fill="#bbf7d0" style="fill:rgb(187, 247, 208);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">.csv files</text>
+
+  
+  <rect x="118" y="660" width="186" height="40" rx="6" fill="#166534" stroke="#14532d" stroke-width="1.5" style="fill:rgb(22, 101, 52);stroke:rgb(20, 83, 45);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <text x="211" y="677" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:auto">Harmony mapping</text>
+  <text x="211" y="693" text-anchor="middle" font-size="11" fill="#bbf7d0" style="fill:rgb(187, 247, 208);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">.csv file</text>
+
+  <rect x="322" y="660" width="200" height="40" rx="6" fill="#166534" stroke="#14532d" stroke-width="1.5" style="fill:rgb(22, 101, 52);stroke:rgb(20, 83, 45);color:rgb(11, 11, 11);stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+  <text x="422" y="677" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff" style="fill:rgb(255, 255, 255);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:auto">Full vocabulary</text>
+  <text x="422" y="693" text-anchor="middle" font-size="11" fill="#bbf7d0" style="fill:rgb(187, 247, 208);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">monolith .yml</text>
+
+  <line x1="120" y1="714" x2="520" y2="714" stroke="#86efac" stroke-width="1" style="fill:rgb(0, 0, 0);stroke:rgb(134, 239, 172);color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:14px;font-weight:400;text-anchor:start;dominant-baseline:auto"/>
+
+  <text x="320" y="734" text-anchor="middle" font-size="12" font-weight="600" fill="#14532d" style="fill:rgb(20, 83, 45);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:auto">Documentation site updates automatically</text>
+  <text x="320" y="753" text-anchor="middle" font-size="11" fill="#166534" style="fill:rgb(22, 101, 52);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">accessible via the link in the repository's About section</text>
+
+  <text x="320" y="776" text-anchor="middle" font-size="11" fill="#4b7c59" style="fill:rgb(75, 124, 89);stroke:none;color:rgb(11, 11, 11);stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;opacity:1;font-family:system-ui, sans-serif;font-size:11px;font-weight:400;text-anchor:middle;dominant-baseline:auto">All release files are downloadable from the GitHub Releases page</text>
+
+</svg>

@@ -9,10 +9,40 @@ CodeSystem, OMOP vocabulary tables, a merged monolith YAML, a data-harmonization
 CSV, and a browsable Docsify site. See [DESIGN.md](DESIGN.md) for the full
 schema and pipeline design.
 
+## Release Flow
+
+![Release Flow Diagram](img/vocab_forge_author_flow_v4.png)
+
+## Vocabulary Import
+
+![Vocabulary Import](img/vocab_forge_linkml_import_flow_v3.svg)
+
 ## Requirements
 
 - [`uv`](https://github.com/astral-sh/uv) — manages the Python version and dependencies; no separate install step needed, `just` recipes run everything through `uv run`
 - [`just`](https://github.com/casey/just) as the command runner
+
+## Local Setup
+
+While you do not need to install locally just to add or edit vocubulary information, it is required for importing and updating content to and from a linkml model. Please note, any model interaction assumes the model has been cloned to your local machine. 
+
+To get everything setup to run locally (typcally only required for the first time):
+```bash
+just install
+``` 
+
+Then, simply run the build:
+```bash
+just build
+```
+
+If you want to view the vocabulary terms in the browser:
+```bash
+just testdoc
+```
+
+
+
 
 ## Just recipes
 
