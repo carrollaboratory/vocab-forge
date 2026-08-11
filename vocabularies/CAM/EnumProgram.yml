@@ -1,0 +1,28 @@
+linkml_enum_name: EnumProgram
+display: Funding Programs
+description: Funding programs relevant to inform operations.
+concepts:
+- id: CAM:0000001
+  linkml_name: include
+  display: INCLUDE
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-11
+  created_by: torstees
+- id: CAM:0000002
+  linkml_name: kf
+  display: KF
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-11
+  created_by: torstees
+- id: CAM:0000003
+  linkml_name: other
+  display: Other
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-11
+  created_by: torstees

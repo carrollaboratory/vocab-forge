@@ -36,9 +36,8 @@ from datetime import date
 from pathlib import Path
 
 import yaml
-from pydantic import ValidationError
-
 from models import Concept, Enumeration, Mapping, Vocabulary
+from pydantic import ValidationError
 
 VOCAB_METADATA_FILENAME = "vocabulary_metadata.yml"
 
@@ -60,13 +59,17 @@ def _max_existing_concept_number(vocab_dir: Path, curie_prefix: str) -> int:
 
 
 def _next_id_counter(vocab_dir: Path, curie_prefix: str) -> itertools.count:
-    return itertools.count(start=_max_existing_concept_number(vocab_dir, curie_prefix) + 1)
+    return itertools.count(
+        start=_max_existing_concept_number(vocab_dir, curie_prefix) + 1
+    )
 
 
 def _classify(permissible_values: dict) -> str:
     """Return 'import', 'external', or 'mixed' per the Enum Classification table."""
     with_meaning = [
-        k for k, v in permissible_values.items() if isinstance(v, dict) and v.get("meaning")
+        k
+        for k, v in permissible_values.items()
+        if isinstance(v, dict) and v.get("meaning")
     ]
     n_total = len(permissible_values)
     n_with_meaning = len(with_meaning)
@@ -78,7 +81,10 @@ def _classify(permissible_values: dict) -> str:
 
 
 def _build_concepts(
-    permissible_values: dict, curie_prefix: str, next_id: itertools.count, created_by: str
+    permissible_values: dict,
+    curie_prefix: str,
+    next_id: itertools.count,
+    created_by: str,
 ) -> list[Concept]:
     concepts = []
     for pv_key, pv in permissible_values.items():
@@ -91,7 +97,9 @@ def _build_concepts(
                 linkml_name=pv_key,
                 display=title or pv_key,
                 description=pv.get("description"),
-                mappings=[Mapping(relationship="exact_match", curie=meaning)] if meaning else [],
+                mappings=[Mapping(relationship="exact_match", curie=meaning)]
+                if meaning
+                else [],
                 created_at=date.today(),
                 created_by=created_by,
             )
@@ -124,22 +132,30 @@ def _concept_to_dict(concept: Concept) -> dict:
 
 
 def _write_enumeration(path: Path, enumeration: Enumeration) -> None:
-    d: dict[str, object] = {
-        "linkml_enum_name": enumeration.linkml_enum_name,
-        "display": enumeration.display,
-    }
-    if enumeration.description is not None:
-        d["description"] = enumeration.description
-    if enumeration.default_relationship is not None:
-        d["default_relationship"] = enumeration.default_relationship
-    d["concepts"] = [_concept_to_dict(c) for c in enumeration.concepts]
+    if len(enumeration.concepts) > 0:
+        d: dict[str, object] = {
+            "linkml_enum_name": enumeration.linkml_enum_name,
+            "display": enumeration.display,
+        }
+        if enumeration.description is not None:
+            d["description"] = enumeration.description
+        if enumeration.default_relationship is not None:
+            d["default_relationship"] = enumeration.default_relationship
+        d["concepts"] = [_concept_to_dict(c) for c in enumeration.concepts]
 
-    with path.open("w") as f:
-        yaml.safe_dump(d, f, sort_keys=False, allow_unicode=True, default_flow_style=False)
+        with path.open("w") as f:
+            yaml.safe_dump(
+                d, f, sort_keys=False, allow_unicode=True, default_flow_style=False
+            )
 
 
 def _default_created_by() -> str:
-    return os.environ.get("GITHUB_ACTOR") or os.environ.get("USER") or os.environ.get("USERNAME") or "unknown"
+    return (
+        os.environ.get("GITHUB_ACTOR")
+        or os.environ.get("USER")
+        or os.environ.get("USERNAME")
+        or "unknown"
+    )
 
 
 def _load_vocabulary(vocab_dir: Path) -> Vocabulary:
@@ -161,7 +177,9 @@ def _resolve_import_path(import_name: str, base_dir: Path) -> Path | None:
 
 
 def _load_schema_enums(
-    schema_path: Path, seen: set[Path] | None = None, unresolved: list[str] | None = None
+    schema_path: Path,
+    seen: set[Path] | None = None,
+    unresolved: list[str] | None = None,
 ) -> dict:
     """Merge `enums:` from schema_path and every locally-resolvable import, recursively."""
     seen = seen if seen is not None else set()
@@ -186,7 +204,9 @@ def _load_schema_enums(
     return enums
 
 
-def run(schema_path: Path, vocab: Vocabulary, vocab_dir: Path, created_by: str) -> dict[str, list]:
+def run(
+    schema_path: Path, vocab: Vocabulary, vocab_dir: Path, created_by: str
+) -> dict[str, list]:
     unresolved_imports: list[str] = []
     enums = _load_schema_enums(schema_path, unresolved=unresolved_imports)
 
@@ -213,11 +233,17 @@ def run(schema_path: Path, vocab: Vocabulary, vocab_dir: Path, created_by: str) 
             report["external"].append(enum_name)
             continue
         if classification == "mixed":
-            n_with = sum(1 for v in permissible_values.values() if isinstance(v, dict) and v.get("meaning"))
+            n_with = sum(
+                1
+                for v in permissible_values.values()
+                if isinstance(v, dict) and v.get("meaning")
+            )
             report["mixed"].append((enum_name, n_with, len(permissible_values)))
             continue
 
-        concepts = _build_concepts(permissible_values, vocab.curie_prefix, next_id, created_by)
+        concepts = _build_concepts(
+            permissible_values, vocab.curie_prefix, next_id, created_by
+        )
         enumeration = Enumeration(
             linkml_enum_name=enum_name,
             display=enum_def.get("title") or enum_name,
@@ -231,10 +257,14 @@ def run(schema_path: Path, vocab: Vocabulary, vocab_dir: Path, created_by: str) 
 
 
 def _print_report(report: dict[str, list]) -> None:
+    skipped_imports = 0
     if report["imported"]:
         print(f"\n✅ Imported ({len(report['imported'])}):")
         for name, n in report["imported"]:
-            print(f"   {name}: {n} concept(s)")
+            if n > 0:
+                print(f"   {name}: {n} concept(s)")
+            else:
+                skipped_imports += 1
 
     if report["external"]:
         print(f"\n⏭️  Skipped, external ({len(report['external'])}):")
@@ -245,6 +275,9 @@ def _print_report(report: dict[str, list]) -> None:
         print(f"\n⚠️  Skipped, mixed — needs manual review ({len(report['mixed'])}):")
         for name, n_with, n_total in report["mixed"]:
             print(f"   {name}: {n_with}/{n_total} permissible values have a meaning")
+        for name, n in report["imported"]:
+            if n == 0:
+                print(f"   {name}: no concepts to import")
 
     if report["exists"]:
         print(f"\n⏭️  Skipped, already imported ({len(report['exists'])}):")
@@ -268,7 +301,10 @@ _SCAFFOLD_FIELDS_TO_FILL = [
     ("name", "human-readable name for this vocabulary"),
     ("description", "one or two sentences describing what this vocabulary covers"),
     ("base_uri", "e.g. https://example.org/vocab/{vocab_id}/"),
-    ("curie_prefix", "confirm/adjust the suggested prefix -- must be unique across your vocabularies"),
+    (
+        "curie_prefix",
+        "confirm/adjust the suggested prefix -- must be unique across your vocabularies",
+    ),
     ("fhir_system", "e.g. https://example.org/fhir/CodeSystem/{vocab_id}"),
 ]
 
@@ -331,11 +367,17 @@ def main() -> int:
     try:
         vocab = _load_vocabulary(args.vocab_dir)
     except ValidationError as exc:
-        print(f"error: {vocab_metadata_path} isn't filled in correctly yet:", file=sys.stderr)
+        print(
+            f"error: {vocab_metadata_path} isn't filled in correctly yet:",
+            file=sys.stderr,
+        )
         for err in exc.errors():
             loc = ".".join(str(p) for p in err["loc"])
             print(f"  - {loc}: {err['msg']}", file=sys.stderr)
-        print(f"\nFinish editing {vocab_metadata_path}, then run import again.", file=sys.stderr)
+        print(
+            f"\nFinish editing {vocab_metadata_path}, then run import again.",
+            file=sys.stderr,
+        )
         return 1
 
     created_by = args.created_by or _default_created_by()
