@@ -8,21 +8,21 @@ concepts:
   parent_id: null
   deprecated: false
   replaced_by: null
-  created_at: 2026-08-05
-  created_by: est
+  created_at: 2026-08-11
+  created_by: torstees
 - id: CAM:0000054
   linkml_name: etag
   display: ETag
   parent_id: null
   deprecated: false
   replaced_by: null
-  created_at: 2026-08-05
-  created_by: est
+  created_at: 2026-08-11
+  created_by: torstees
 - id: CAM:0000055
   linkml_name: sha1
   display: SHA-1
   parent_id: null
   deprecated: false
   replaced_by: null
-  created_at: 2026-08-05
-  created_by: est
+  created_at: 2026-08-11
+  created_by: torstees

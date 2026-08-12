@@ -1,0 +1,40 @@
+linkml_enum_name: EnumParticipantLifespanStage
+display: Participant Lifespan Stage
+description: Stages of life during which participants may be recruited.
+concepts:
+- id: CAM:0000004
+  linkml_name: fetal
+  display: Fetal
+  description: Before birth
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-11
+  created_by: torstees
+- id: CAM:0000005
+  linkml_name: neonatal
+  display: Neonatal
+  description: 0-28 days old
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-11
+  created_by: torstees
+- id: CAM:0000006
+  linkml_name: pediatric
+  display: Pediatric
+  description: Birth-17 years old
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-11
+  created_by: torstees
+- id: CAM:0000007
+  linkml_name: adult
+  display: Adult
+  description: 18+ years old
+  parent_id: null
+  deprecated: false
+  replaced_by: null
+  created_at: 2026-08-11
+  created_by: torstees

@@ -1,26 +1,26 @@
-linkml_enum_name: EnumClinicalDataSourceType
-display: Clinical Data Source Type
-description: Approaches to ascertain clinical information about a participant.
+linkml_enum_name: EnumAssertionProvenance
+display: EnumAssertionProvenance
+description: Possible data sources for assertions.
 concepts:
-- id: CAM:0000018
+- id: CAM:0000049
   linkml_name: medical_record
   display: Medical Record
-  description: Data obtained directly from medical record
+  description: Data obtained from a medical record
   parent_id: null
   deprecated: false
   replaced_by: null
-  created_at: 2026-08-05
-  created_by: est
-- id: CAM:0000019
+  created_at: 2026-08-11
+  created_by: torstees
+- id: CAM:0000050
   linkml_name: investigator_assessment
   display: Investigator Assessment
   description: Data obtained by examination, interview, etc. with investigator
   parent_id: null
   deprecated: false
   replaced_by: null
-  created_at: 2026-08-05
-  created_by: est
-- id: CAM:0000020
+  created_at: 2026-08-11
+  created_by: torstees
+- id: CAM:0000051
   linkml_name: participant_or_caregiver_report
   display: Participant or Caregiver Report
   description: Data obtained from survey, questionnaire, etc. filled out by participant
@@ -28,22 +28,14 @@ concepts:
   parent_id: null
   deprecated: false
   replaced_by: null
-  created_at: 2026-08-05
-  created_by: est
-- id: CAM:0000021
+  created_at: 2026-08-11
+  created_by: torstees
+- id: CAM:0000052
   linkml_name: other
   display: Other
   description: Data obtained from other source, such as tissue bank
   parent_id: null
   deprecated: false
   replaced_by: null
-  created_at: 2026-08-05
-  created_by: est
-- id: CAM:0000022
-  linkml_name: unknown
-  display: Unknown
-  parent_id: null
-  deprecated: false
-  replaced_by: null
-  created_at: 2026-08-05
-  created_by: est
+  created_at: 2026-08-11
+  created_by: torstees

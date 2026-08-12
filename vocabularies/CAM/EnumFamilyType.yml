@@ -9,8 +9,8 @@ concepts:
   parent_id: null
   deprecated: false
   replaced_by: null
-  created_at: 2026-08-05
-  created_by: est
+  created_at: 2026-08-11
+  created_by: torstees
 - id: CAM:0000045
   linkml_name: duo
   display: Duo
@@ -18,8 +18,8 @@ concepts:
   parent_id: null
   deprecated: false
   replaced_by: null
-  created_at: 2026-08-05
-  created_by: est
+  created_at: 2026-08-11
+  created_by: torstees
 - id: CAM:0000046
   linkml_name: proband_only
   display: Proband-only
@@ -27,8 +27,8 @@ concepts:
   parent_id: null
   deprecated: false
   replaced_by: null
-  created_at: 2026-08-05
-  created_by: est
+  created_at: 2026-08-11
+  created_by: torstees
 - id: CAM:0000047
   linkml_name: trio
   display: Trio
@@ -36,8 +36,8 @@ concepts:
   parent_id: null
   deprecated: false
   replaced_by: null
-  created_at: 2026-08-05
-  created_by: est
+  created_at: 2026-08-11
+  created_by: torstees
 - id: CAM:0000048
   linkml_name: trio_plus
   display: Trio+
@@ -45,5 +45,5 @@ concepts:
   parent_id: null
   deprecated: false
   replaced_by: null
-  created_at: 2026-08-05
-  created_by: est
+  created_at: 2026-08-11
+  created_by: torstees
